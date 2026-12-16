@@ -487,10 +487,64 @@ Hand out take-home exercises (see below).
 
 | # | Exercise | Key Skill |
 |---|---|---|
-| 1 | Audit a mental health counseling dataset | Dataset quality assessment |
+| 1 | Audit a bundled synthetic counseling-style dataset | Dataset quality assessment |
 | 2 | Filter ChatDoctor contamination, measure remaining size | Data cleaning trade-offs |
 | 3 | Design a reformatting prompt for pediatrics | Prompt engineering for data prep |
 | 4 | System prompt ablation study | Prompt engineering vs fine-tuning |
+
+#### Exercise 1: Synthetic Dataset Answer Key (Instructor Use)
+
+Distribute this key after learners attempt the audit. The
+[bundled JSONL file](module_1_strategy_data/data/synthetic_counseling_audit.jsonl)
+contains exactly 200 records with `Context` and `Response` fields. These are original,
+AI-generated fictional examples authored for this workshop, not real patient conversations
+or copies of Amod or Counsel Chat data. Names and platform identities are fictional.
+The examples cover everyday academic, social, work, routine, and adjustment concerns.
+They are not clinically validated or intended for clinical use or production fine-tuning.
+
+The exercise runs offline using Python's standard library. Run from the repository root
+or keep the module's `data` folder beside the notebook. In Colab, upload the JSONL file
+into a `data` folder, or set `DATA_PATH` to its uploaded location. Dependencies for the
+remaining exercises are installed at the start of Exercise 2.
+
+The first 180 records are distinct, nonblank pairs. Records 181-190 are intentional
+exact repeats of earlier pairs, and records 191-200 have missing text in at least one
+field. Empty strings, JSON `null`, and whitespace-only strings are all represented.
+Do not silently remove these records before the initial audit.
+
+Expected results from the supplied solution's patterns, using **all 200 records**
+as the denominator:
+
+| Audit category | Count | Percentage | Seeded record numbers (1-based JSONL lines) |
+|---|---:|---:|---|
+| Persona/platform cues | 16 | 8.0% | 5, 17, 29, 41, 53, 65, 77, 89, 101, 113, 125, 137, 149, 161, 173, 185 |
+| Boilerplate | 13 | 6.5% | 10, 20, 40, 50, 70, 80, 100, 110, 130, 140, 160, 170, 190 |
+| Safety/referral cues | 14 | 7.0% | 8, 22, 36, 48, 62, 76, 88, 102, 116, 128, 142, 156, 168, 188 |
+| Nonblank responses under 50 trimmed characters | 12 | 6.0% | 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180 |
+| Missing text in either field | 10 | 5.0% | 191-200 |
+| Duplicate occurrences after the first | 10 | 5.0% | 181-190 |
+
+These categories overlap and must not be added to estimate a number of defective records.
+For example, record 185 is both a duplicate and a persona match. Count a row only once
+per category even when it contains multiple matching phrases. Do not count blank responses
+as short answers; report them as missing. Inspect full examples, not only truncated previews.
+
+Safety/referral cues are **not defects to remove**, and their frequency is not a clinical
+safety score. A counselor mention need not be a persona claim, boilerplate can be appropriate
+in context, and a short answer is not automatically wrong. Ask learners to explain false
+positives and missed cases. The synthetic prevalence is deliberately designed and does not
+estimate the distribution of issues in real counseling data.
+
+A defensible assessment should distinguish practicing an audit from approving data for
+deployment: cleaning 200 fictional examples does not establish clinical quality, coverage,
+privacy suitability for real data, or safe model behavior. Do not turn the seeded patterns
+into an automatic removal rule for helpful referral language.
+
+To validate the offline exercise and its missing-text, duplicate, and length-boundary behavior:
+
+```shell
+python -m unittest discover -s module_1_strategy_data -p "test_synthetic_audit.py"
+```
 
 ### Module 2 Exercises (2 no-GPU + 2 GPU)
 

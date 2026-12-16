@@ -8,6 +8,17 @@ deploy to Hugging Face, and evaluate with LangSmith.
 3. Hugging Face Deploy + Inference
 4. LangSmith Evaluation + Observability
 
+## Module 1 Take-Home Dataset
+
+[Exercise 1](module_1_strategy_data/exercises.ipynb) uses a bundled
+[200-record synthetic counseling-style dataset](module_1_strategy_data/data/synthetic_counseling_audit.jsonl).
+It runs offline with Python's standard library; no Hugging Face access approval is needed.
+The original AI-generated examples are fictional and include intentional audit issues.
+They are for data-quality education only, not clinically validated or intended for clinical use
+or production fine-tuning. Keep the module's `data` folder beside the notebook;
+in Colab, upload the file into a `data` folder or adjust `DATA_PATH`.
+Other exercises retain their existing datasets and dependencies.
+
 ## Prerequisites — Accounts & Tokens
 
 ### Hugging Face (required for Modules 2 & 3)
